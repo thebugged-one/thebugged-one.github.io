@@ -8,15 +8,27 @@
 <title>The Bugged One</title>
 <link rel="icon" href="/Favicon.png?v=3">
 <link rel="stylesheet" href="style.css?v=5">
+<style>
+.hero{position:relative;margin:0 -20px;padding:64px 20px 56px;overflow:hidden}
+.slide{position:absolute;inset:0;background:center/cover;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s}
+.slide::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(13,13,13,.45),#111 98%)}
+.slide.on{opacity:1;visibility:visible}
+.slide a{position:absolute;right:20px;bottom:16px;font-size:.85rem;text-decoration:none;border-bottom:2px solid #d0785a}
+.words{position:relative}
+.hero h1{font-size:clamp(2.1rem,10vw,4.5rem)} .hero .lead{margin:8px 0 18px;color:#f0b39c} .hero .tag{color:#e8e4de}
+.row{display:flex;gap:18px;align-items:center}.ghost{text-decoration:none;border-bottom:2px solid #d0785a}
+h2{margin-top:24px}
+</style>
 </head>
 <body>
 <header><a class="mark" href="index.html">THE BUGGED ONE</a><nav><a href="index.html" aria-current="page">Home</a><a href="games.html">Games</a><a href="about.html">About</a></nav></header>
 <main>
 <section class="hero">
-<p class="tag">Independent game development</p>
-<h1>THE BUGGED<br>ONE</h1>
-<p class="lead">Born in chaos, built with bugs.</p>
-<a class="btn" href="games.html">See the games</a>
+<!-- TO ADD A GAME: copy one "slide" line, then change the picture, page and name -->
+<div class="slide on" style="background-image:url(rooftop-runner-1.png)"><a href="rooftop-runner.html">Rooftop Runner &rarr;</a></div>
+<div class="slide" style="background-image:url(just-a-dream-kitchen.jpg)"><a href="just-a-dream.html">Just a Dream &rarr;</a></div>
+<div class="words"><p class="tag">Solo indie game developer</p><h1>THE BUGGED ONE</h1><p class="lead">Born in chaos, built with bugs.</p>
+<div class="row"><a class="btn" href="games.html">See the games</a><a class="ghost" href="https://the-bugged-one.itch.io/">itch.io &rarr;</a></div></div>
 </section>
 <h2>Games</h2>
 <div class="grid"><article class="card">
@@ -30,5 +42,13 @@
 <p class="links"><a class="btn" href="https://the-bugged-one.itch.io/">itch.io</a><a class="btn" href="https://github.com/thebugged-one">GitHub</a><a class="btn" href="https://www.instagram.com/the.bugged.one_">Instagram</a></p>
 </main>
 <footer>&copy; 2026 The Bugged One</footer>
+<script>
+var slides = document.querySelectorAll(".slide"), now = 0;
+setInterval(function () {
+  slides[now].classList.remove("on");
+  now = (now + 1) % slides.length;
+  slides[now].classList.add("on");
+}, 5000);
+</script>
 </body>
 </html>
